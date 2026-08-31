@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  /* ---- Light-table / instrument palette ---- */
+  --ink:        #0A1120;   /* base surrounding surface, near-black navy */
+  --panel:      #101A2E;   /* raised panel surface */
+  --panel-2:    #16233B;   /* slightly lighter panel, inputs */
+  --film:       #E9EDF2;   /* film-white, primary text on dark */
+  --film-dim:   #8B9AB3;   /* secondary text on dark */
+  --line:       #263752;   /* hairline border, steel-blue */
+  --line-soft:  #1B2A45;
+
+  --pass:       #34D399;   /* phosphor green, muted not neon */
+  --pass-dim:   #10362B;
+  --fail:       #F4614B;   /* alert coral-red */
+  --fail-dim:   #3A1712;
+  --warn:       #F5B54C;   /* amber, annotation marker */
+  --warn-dim:   #3A2A0C;
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--film);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(233,237,242,0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--warn);
+  color: var(--ink);
+}
+
+/* visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+textarea, input {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* film-strip sprocket holes */
+.sprocket-row {
+  background-image: radial-gradient(circle, var(--ink) 3px, transparent 3.5px);
+  background-size: 18px 100%;
+  background-position: 9px center;
+  height: 12px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--panel); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--film-dim); }
